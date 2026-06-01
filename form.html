@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>small gift</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+
+    /* Nav bar */
+    .navbar {
+      width: 100%;
+      background: #ff6b6b;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 90%;
+      width: 400px;
+      margin: 120px auto; /* push below navbar */
+    }
+
+    h1 {
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    button {
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff6b6b;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff4757;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 1.5rem; }
+      p { font-size: 1rem; }
+      button { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">💖 Friend Zone 💖</div>
+
+  <div class="card">
+    <h1>Hey Chechii!!!</h1>
+    <p>Here’s a shower of love,Hate and fun just for you!</p>
+    <button onclick="startShower()">Start Shower</button>
+  </div>
+
+  <script>
+    const emojis = ["❤️","😒","😜","😂","😍","🥰","😎","🤭","🤨","🥱","😑","😬","🤡","🤫","🤦‍♀️"];
+
+    function createEmoji() {
+      const emoji = document.createElement('div');
+      emoji.classList.add('emoji');
+      emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+      // Spawn from navbar height
+      const navbarHeight = document.querySelector('.navbar').offsetHeight;
+      emoji.style.left = Math.random() * window.innerWidth + 'px';
+      emoji.style.top = navbarHeight + 'px';
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 3000);
+    }
+
+    function startShower() {
+      const interval = setInterval(createEmoji, 120); // faster spawn
+      setTimeout(() => clearInterval(interval), 5000); // stop after 5s
+    }
+  </script>
+</body>
+</html>
